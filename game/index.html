@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Bank — bank the light or push deeper · 8 mazes, 3 tools</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud-bar">
+  <div id="game-title">LANTERN BANK<span>bank the light or push deeper — 8 mazes, 3 tools</span></div>
+  <div class="hud-stat"><label>MAZE</label><strong id="hud-level">1 / 8</strong></div>
+  <div class="hud-stat"><label>TIME</label><strong id="hud-time">0:00</strong></div>
+  <div class="hud-stat"><label>STEPS</label><strong id="hud-steps">0</strong></div>
+  <div class="hud-stat carry"><label>CARRYING</label><strong id="hud-carrying">0 light ×1</strong></div>
+  <div class="hud-stat banked"><label>BANKED</label><strong id="hud-banked">0</strong></div>
+  <div class="hud-stat"><label>KEY</label><strong id="hud-key">—</strong></div>
+</header>
+
+<div id="decision-banner">Collect gold light in dead ends. <b>BANK</b> it at a blue shrine for the multiplier, or <b>PUSH DEEPER</b> — a magenta wisp steals every unbanked light it touches.</div>
+
+<main id="play-area">
+  <section id="maze-frame">
+    <canvas id="maze-canvas" width="760" height="760"></canvas>
+    <div id="overlay"></div>
+  </section>
+
+  <aside id="side-panel">
+    <h2>MAP — fills as you walk</h2>
+    <canvas id="minimap-canvas" width="252" height="252"></canvas>
+    <div id="map-legend">
+      <span><i class="dot exit-dot"></i>EXIT door</span>
+      <span><i class="dot shrine-dot"></i>bank shrine</span>
+      <span><i class="dot mote-dot"></i>light mote</span>
+      <span><i class="dot wisp-dot"></i>wisp thief</span>
+      <span><i class="dot you-dot"></i>you</span>
+    </div>
+
+    <h2>THE DECISION</h2>
+    <button id="bank-button" type="button">BANK LIGHT AT SHRINE</button>
+    <div id="decision-readout">Carrying 0 light. The next mote raises your multiplier.</div>
+
+    <h2>3 TOOLS THAT CHANGE THE ROUTE</h2>
+    <button id="break-button" type="button">⛏ BREAK WALL <span id="break-count"></span> <kbd>Space</kbd></button>
+    <button id="chalk-button" type="button">✕ CHALK MARK <span id="chalk-count"></span> <kbd>C</kbd></button>
+    <button id="flare-button" type="button">✦ LANTERN FLARE <span id="flare-count"></span> <kbd>F</kbd></button>
+
+    <h2>HOW TO PLAY</h2>
+    <ul id="instructions">
+      <li><b>WASD / arrows</b> walk · <b>click a corridor</b> to walk there</li>
+      <li>Gold motes hide in <b>dead ends</b> — wrong turns pay, then tempt</li>
+      <li>Bank at a <b>blue shrine</b> to lock light × multiplier</li>
+      <li>Exiting banks carried light at face value only (×1)</li>
+      <li><b>P</b> pause · <b>R</b> restart maze · <b>M</b> mute</li>
+    </ul>
+    <div id="run-totals"></div>
+  </aside>
+</main>
+
+<script type="module" src="game-loop.js"></script>
+</body>
+</html>
